@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "snippet_box_requests",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
