@@ -3,12 +3,11 @@ package main
 import (
 	"fmt"
 	"html/template"
-	"log"
 	"net/http"
 	"strconv"
 )
 
-func home(w http.ResponseWriter, _ *http.Request) {
+func(app *application) home(w http.ResponseWriter, r *http.Request) {
 	files := []string{
 		"./ui/html/base.tmpl",
 		"./ui/html/partials/nav.tmpl",
@@ -16,23 +15,17 @@ func home(w http.ResponseWriter, _ *http.Request) {
 	}
 	ts, err := template.ParseFiles(files...)
 	if err != nil {
-		log.Print(err.Error())
-		http.Error(w,
-			"Internal Server Error",
-			 http.StatusInternalServerError,)
+		app.serverError(w, r, err)
 		return
 	}
 
 	err = ts.ExecuteTemplate(w, "base", nil)
 	if err != nil {
-		log.Print(err.Error())
-		http.Error(w,
-			"Internal Server Error",
-			http.StatusInternalServerError)
+		app.serverError(w, r, err)
 	}
 }
 
-func snippetView(w http.ResponseWriter, r *http.Request) {
+func(app *application) snippetView(w http.ResponseWriter, r *http.Request) {
 	idStr := r.PathValue("id")
 
 	id, err := strconv.Atoi(idStr)
@@ -44,11 +37,11 @@ func snippetView(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "displaying a snippet with id %d", id)
 }
 
-func snippetCreate(w http.ResponseWriter, _ *http.Request) {
+func(app *application) snippetCreate(w http.ResponseWriter, _ *http.Request) {
 	w.Write([]byte("displaying a form to create a snippet"))
 }
 
-func snippetCreatePost(w http.ResponseWriter, _ *http.Request) {
+func(app *application) snippetCreatePost(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Add("Server", "go")
 	w.WriteHeader(http.StatusCreated)
 	w.Write([]byte("creating snippets"))
