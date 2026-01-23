@@ -30,3 +30,12 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# TLS / SSL
+*.key
+*.crt
+*.pem
+certs/
+tls/
+ssl/
+
