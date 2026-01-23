@@ -72,6 +72,9 @@ func main() {
 		Handler: app.routes(),
 		ErrorLog: slog.NewLogLogger(logger.Handler(), slog.LevelError),
 		TLSConfig: tlsConfig,
+		IdleTimeout: time.Minute,
+		ReadTimeout: time.Second * 5,
+		WriteTimeout: time.Second * 10,
 	}
 
 	logger.Info("starting server", "addr", *addr)
