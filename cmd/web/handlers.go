@@ -30,6 +30,10 @@ type userLoginForm struct {
 	validator.Validator `form:"-"`
 }
 
+func ping(w http.ResponseWriter, _ *http.Request) {
+	w.Write([]byte("OK"))
+}
+
 func (app *application) home(w http.ResponseWriter, r *http.Request) {
 	snippets, err := app.snippets.Latest()
 	if err != nil {
@@ -148,7 +152,7 @@ func (app *application) userSignupPost(w http.ResponseWriter, r *http.Request) {
 
 	err = app.users.Insert(form.Name, form.Email, form.Password)
 	if err != nil {
-		if errors.Is(err, models.ErrDuplicateemail) {
+		if errors.Is(err, models.ErrDuplicateEmail) {
 			form.AddFieldError("email", "Email address alread in use")
 
 			data := app.newTemplateData(r)
